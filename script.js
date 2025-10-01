@@ -23,7 +23,6 @@ const winCombos = [
 // Create board cells
 function createBoard() {
     board.innerHTML = "";
-    // board.innerHTML = '<div id="winLine" class="win-line"></div>';
     cells.forEach((val, index) => {
         const cell = document.createElement("div");
         cell.classList.add("cell");
@@ -45,7 +44,6 @@ function createBoard() {
         cell.addEventListener("click", handleCellClick);
         board.appendChild(cell);
     });
-    // board.appendChild('<div id="winLine" class="win-line"></div>')
 }
 
 function handleCellClick(e) {
@@ -80,8 +78,6 @@ function aiMove() {
         .map((val, idx) => val === "" ? idx : null)
         .filter(val => val !== null);
 
-    console.log(available);
-    // const choice = available[Math.floor(Math.random() * available.length)];
     const difficulty = document.getElementById("myDropdown").value;
     let choice;
 
@@ -186,41 +182,12 @@ closeOverlay.addEventListener("click", () => {
 function checkWin(player) {
     for (let combo of winCombos) {
         if (combo.every(index => cells[index] === player)) {
-            // drawWinLine(combo);
             showWinner(player); // show center overlay
             return true;
         }
     }
     return false;
 }
-
-// // --- Draw strike-through line ---
-// function drawWinLine(combo) {
-//     const allCells = document.querySelectorAll(".cell");
-
-//     // Get bounding boxes for the first and last cells in the winning combo
-//     const cell1 = allCells[combo[0]].getBoundingClientRect();
-//     const cell2 = allCells[combo[2]].getBoundingClientRect();
-
-//     // Get the board wrapper's bounding box (to offset the line inside board)
-//     const boardRect = board.getBoundingClientRect();
-
-//     // Calculate center points of the two winning cells
-//     const centerX1 = cell1.left + cell1.width / 2 - boardRect.left - 165;
-//     const centerY1 = cell1.top + cell1.height / 2 - boardRect.top - 160;
-//     const centerX2 = cell2.left + cell2.width / 2 - boardRect.left - 135;
-//     const centerY2 = cell2.top + cell2.height / 2 - boardRect.top - 160;
-
-//     // Calculate line length and angle
-//     const dx = centerX2 - centerX1;
-//     const dy = centerY2 - centerY1;
-//     const length = Math.sqrt(dx * dx + dy * dy);
-//     const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-
-//     // Apply styles to the win line
-//     winLine.style.width = `${length}px`;
-//     winLine.style.transform = `translate(${centerX1}px, ${centerY1}px) rotate(${angle}deg)`;
-// }
 
 resetBtn.addEventListener("click", resetGame);
 
@@ -243,8 +210,6 @@ function resetGame() {
     statusText.textContent = "Player X's Turn";
     createBoard();
 
-    // reset win line
-    // winLine.style.width = "0";
 }
 
 // Initialize game
