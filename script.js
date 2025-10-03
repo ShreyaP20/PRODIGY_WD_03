@@ -78,27 +78,27 @@ function aiMove() {
         .map((val, idx) => val === "" ? idx : null)
         .filter(val => val !== null);
 
-    const difficulty = document.getElementById("myDropdown").value;
+    // const difficulty = document.getElementById("myDropdown").value;
     let choice;
 
-    if (difficulty === "easy") {
-        // Random move
-        choice = available[Math.floor(Math.random() * available.length)];
-    }
+    // if (difficulty === "easy") {
+    // Random move
+    choice = available[Math.floor(Math.random() * available.length)];
+    // }
 
-    else if (difficulty === "medium") {
-        // 50% chance random, 50% best move
-        if (Math.random() < 0.5) {
-            choice = available[Math.floor(Math.random() * available.length)];
-        } else {
-            choice = findBestMove();
-        }
-    }
+    // else if (difficulty === "medium") {
+    //     // 50% chance random, 50% best move
+    //     if (Math.random() < 0.5) {
+    //         choice = available[Math.floor(Math.random() * available.length)];
+    //     } else {
+    //         choice = findBestMove();
+    //     }
+    // }
 
-    else if (difficulty === "hard") {
-        // Always best move
-        choice = findBestMove();
-    }
+    // else if (difficulty === "hard") {
+    //     // Always best move
+    //     choice = findBestMove();
+    // }
 
     cells[choice] = "O";
     board.children[choice].textContent = "O";
@@ -194,12 +194,12 @@ resetBtn.addEventListener("click", resetGame);
 toggleModeBtn.addEventListener("click", () => {
     aiMode = !aiMode;
     toggleModeBtn.textContent = aiMode ? "Switch to 2-Player Mode" : "Switch to AI Mode";
-    if (aiMode) {
-        document.getElementsByClassName("dropdown")[0].style.display = "block";
-    }
-    else {
-        document.getElementsByClassName("dropdown")[0].style.display = "none";
-    }
+    // if (aiMode) {
+    //     document.getElementsByClassName("dropdown")[0].style.display = "block";
+    // }
+    // else {
+    //     document.getElementsByClassName("dropdown")[0].style.display = "none";
+    // }
     resetGame();
 });
 
